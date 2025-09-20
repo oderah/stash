@@ -9,7 +9,6 @@ Create copilot instructions .md file, emphasize
 - security
 - proper formatting
 - include
-
   - build.sh script to build the app for deployment
   - run.sh script to run app for daily development
 
