@@ -2,7 +2,7 @@
   "root": true,
   "extends": ["@react-native"],
   "rules": {
-    "no-console": ["warn", {"allow": ["warn", "error"]}],
+    "no-console": ["warn", { "allow": ["warn", "error"] }],
     "prettier/prettier": "error"
   }
 }
