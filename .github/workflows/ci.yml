@@ -1,0 +1,23 @@
+name: CI
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build script (fresh clone)
+        run: |
+          bash build.sh
+      - name: Run script (non-blocking)
+        env:
+          RUN_NONBLOCKING: '1'
+        run: |
+          bash run.sh
+      - name: Verify placeholder artifact
+        run: |
+          test -f dist/placeholder-build.txt
