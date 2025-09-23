@@ -1,0 +1,16 @@
+pluginManagement { includeBuild("../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex -> ex.autolinkLibrariesFromCommand() }
+
+// Propagate REACT_NATIVE_NODE_MODULES_DIR into rootProject.ext after plugin blocks
+// (pluginManagement/plugins must appear before other statements in settings.gradle)
+if (rootProject.hasProperty('REACT_NATIVE_NODE_MODULES_DIR')) {
+	def raw = rootProject.property('REACT_NATIVE_NODE_MODULES_DIR')
+	// Normalize backslashes to forward slashes for Gradle/Groovy on Windows
+	def normalized = raw.replace('\\', '/').replaceAll('\\\\', '/')
+	rootProject.ext.REACT_NATIVE_NODE_MODULES_DIR = normalized
+}
+
+rootProject.name = 'SecureVaultStash'
+include ':app'
+includeBuild('../node_modules/@react-native/gradle-plugin')
