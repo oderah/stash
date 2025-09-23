@@ -12,6 +12,17 @@ yarn.lock
 /android/app/build/
 /ios/build/
 
+# Android/Gradle caches and generated files
+android/.gradle/
+android/build/
+/.gradle/
+
+# Gradle wrapper artifacts
+android/gradle/wrapper/gradle-wrapper.jar
+
+# Android debug keystore (local)
+android/app/debug.keystore
+
 # Misc
 .DS_Store
 .expo/
@@ -21,3 +32,21 @@ yarn.lock
 .env
 .env.*
 !.env.example
+
+# IDE/editor
+.vscode/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# Mac/Windows
+.DS_Store
+Thumbs.db
+
+# Metro Bundler cache / PID files
+.metro-cache/
+*.pid
+
+# Python http.server temp
+__pycache__/
