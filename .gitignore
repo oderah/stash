@@ -22,11 +22,14 @@ android/gradle/wrapper/gradle-wrapper.jar
 
 # Android debug keystore (local)
 android/app/debug.keystore
+android/local.properties
+android/.idea/
 
 # Misc
 .DS_Store
 .expo/
 .husky/_
+*_backup/
 
 # Env files (do not commit secrets)
 .env
@@ -35,6 +38,7 @@ android/app/debug.keystore
 
 # IDE/editor
 .vscode/
+.idea/
 *.suo
 *.user
 *.userosscache
