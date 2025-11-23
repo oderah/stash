@@ -19,20 +19,3 @@ buildscript {
 }
 
 apply plugin: "com.facebook.react.rootproject"
-
-// If REACT_NATIVE_NODE_MODULES_DIR is defined in gradle.properties propagate it
-// into the android app project's ext so libraries that look up the property
-// on the app project (safeAppExtGet) will find it during configuration.
-if (project.hasProperty('REACT_NATIVE_NODE_MODULES_DIR')) {
-    // Normalize any Windows backslashes to forward slashes to avoid malformed path
-    def rawRnPath = project.property('REACT_NATIVE_NODE_MODULES_DIR')
-    def rnPath = rawRnPath != null ? rawRnPath.toString().replace('\\', '/').replaceAll('\\\\', '/') : rawRnPath
-
-    def appProject = rootProject.allprojects.find { it.plugins.hasPlugin('com.android.application') }
-    if (appProject != null) {
-        appProject.ext.REACT_NATIVE_NODE_MODULES_DIR = rnPath
-    }
-
-    // Also ensure the rootProject has the normalized value available for libraries
-    rootProject.ext.REACT_NATIVE_NODE_MODULES_DIR = rnPath
-}

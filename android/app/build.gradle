@@ -2,11 +2,6 @@ apply plugin: "com.android.application"
 apply plugin: "org.jetbrains.kotlin.android"
 apply plugin: "com.facebook.react"
 
-// NOTE: REACT_NATIVE_NODE_MODULES_DIR is defined in android/gradle.properties so
-// libraries can use a deterministic path instead of running node during Gradle
-// configuration. This avoids intermittent failures of providers.exec on some
-// Windows setups.
-
 /**
  * This is the configuration block to customize your React Native Android app.
  * By default you don't need to apply any configuration, just uncomment the lines you need.
@@ -82,9 +77,9 @@ android {
     buildToolsVersion rootProject.ext.buildToolsVersion
     compileSdk rootProject.ext.compileSdkVersion
 
-    namespace "com.tempstash"
+    namespace "com.securevaultstash"
     defaultConfig {
-        applicationId "com.tempstash"
+        applicationId "com.securevaultstash"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1

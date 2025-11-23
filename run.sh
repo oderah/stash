@@ -8,7 +8,7 @@ set -euo pipefail
 # - Avoid double-starting Metro: call run-android with --no-packager when Metro is started here.
 # - Attempt to auto-start an emulator if no device is attached, but give clear guidance when none exist.
 
-ROOT_DIR="$(cd "${BASH_SOURCE[0]%/*}" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
 has_cmd() { command -v "$1" >/dev/null 2>&1; }
@@ -208,7 +208,7 @@ set -euo pipefail
 # SecureVault run script
 # Goal: Succeed on fresh clone. Start the best available dev workflow or serve docs/UI previews.
 
-ROOT_DIR="$(cd "${BASH_SOURCE[0]%/*}" && pwd)"
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$ROOT_DIR"
 
 has_cmd() { command -v "$1" >/dev/null 2>&1; }
